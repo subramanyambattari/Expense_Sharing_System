@@ -49,6 +49,15 @@ npm run start
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:5001
 
+## Deploy to Vercel
+
+1. Push your code to GitHub
+2. Import the project in [Vercel](https://vercel.com)
+3. Vercel will auto-detect settings from `vercel.json`
+4. Deploy
+
+**Note:** Data is stored in `/tmp` on Vercel (serverless) and resets on cold starts. For persistent data, use a database.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
