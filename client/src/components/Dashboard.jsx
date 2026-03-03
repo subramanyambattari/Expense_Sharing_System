@@ -1,10 +1,8 @@
-function Dashboard({ debts, members }) {
+function Dashboard({ debts }) {
   return (
     <div>
       <h2>Debts (Pair-wise)</h2>
-      <p className="section-desc">
-        Red = owes • Green = receives
-      </p>
+      <p className="section-desc">Red = owes | Green = receives</p>
       <ul className="debt-list">
         {debts.length === 0 && (
           <li className="debt-item empty">
@@ -16,7 +14,7 @@ function Dashboard({ debts, members }) {
             <span className="debt-from owes">{d.from.name}</span>
             <span className="debt-arrow"> owes </span>
             <span className="debt-to receives">{d.to.name}</span>
-            <span className="debt-amount">₹{d.amount.toFixed(2)}</span>
+            <span className="debt-amount">Rs {d.amount.toFixed(2)}</span>
           </li>
         ))}
       </ul>

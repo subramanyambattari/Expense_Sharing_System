@@ -97,7 +97,7 @@ function Members({ members, onDataChange }) {
               disabled={deletingId === m.id}
               title="Delete member"
             >
-              {deletingId === m.id ? '…' : '×'}
+              {deletingId === m.id ? '...' : 'x'}
             </button>
           </li>
         ))}

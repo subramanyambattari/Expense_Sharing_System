@@ -2,12 +2,11 @@ const express = require('express');
 const router = express.Router();
 const { readData, writeData } = require('../utils/storage');
 
-// Generate simple unique ID
+
 function generateId() {
   return Date.now().toString(36) + Math.random().toString(36).substr(2);
 }
 
-// GET /members - List all members
 router.get('/', (req, res) => {
   try {
     const data = readData();
@@ -17,7 +16,6 @@ router.get('/', (req, res) => {
   }
 });
 
-// POST /members - Add a new member (no duplicates)
 router.post('/', (req, res) => {
   try {
     const { name } = req.body;
@@ -47,7 +45,7 @@ router.post('/', (req, res) => {
   }
 });
 
-// DELETE /members/:id - Delete a member (id from URL, decoded)
+
 router.delete('/:id', (req, res) => {
   try {
     const id = decodeURIComponent(req.params.id);

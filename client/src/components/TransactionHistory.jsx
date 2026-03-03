@@ -21,7 +21,7 @@ function TransactionHistory({ transactions }) {
           <li key={t.id} className="transaction-item">
             <div className="tx-main">
               <span className="tx-payer">{t.paidByName}</span>
-              <span className="tx-amount">₹{t.amount.toFixed(2)}</span>
+              <span className="tx-amount">Rs {t.amount.toFixed(2)}</span>
             </div>
             {t.description && <div className="tx-desc">{t.description}</div>}
             <div className="tx-date">{formatDate(t.date)}</div>

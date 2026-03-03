@@ -1,70 +1,99 @@
-# Full Stack Expense Sharing System (Pair-wise Owes Model)
+# Expense Sharing System (Pair-wise Owes Model)
 
-A web application to track shared expenses and automatically calculate who owes whom, with equal split and automatic mutual debt cancellation.
+Full-stack app to track group expenses and calculate pair-wise debts with internal cancellation.
 
-## Tech Stack
+## Stack
 
-- **Frontend**: React, JavaScript, CSS
-- **Backend**: Node.js, Express
-- **Storage**: JSON file (fs module)
+- Frontend: React + Vite
+- Backend: Node.js + Express
+- Storage: JSON file using `fs`
 
 ## Features
 
-- Add and view group members (no duplicate names)
-- Add expense with Paid By, Amount, Description
+- Add/view members (no duplicate names)
+- Add expenses (`paidBy`, `amount`, `description`)
 - Equal split among all members
-- Automatic recalculation of pair-wise debts after each expense
-- Automatic internal cancellation between members
-- Dashboard: red = owes, green = receives
-- Member filter for individual calculations
-- Transaction history
-
-## Setup
-
-```bash
-# Install root dependencies
-npm install
-
-# Install client dependencies
-cd client && npm install
-```
-
-## Run
-
-**Terminal 1 - Backend:**
-```bash
-npm run server
-```
-
-**Terminal 2 - Frontend:**
-```bash
-npm run client
-```
-
-Or run both with:
-```bash
-npm run start
-```
-
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5001
-
-## Deploy to Vercel
-
-1. Push your code to GitHub
-2. Import the project in [Vercel](https://vercel.com)
-3. Vercel will auto-detect settings from `vercel.json`
-4. Deploy
-
-**Note:** Data is stored in `/tmp` on Vercel (serverless) and resets on cold starts. For persistent data, use a database.
+- Auto debt recalculation
+- Pair-wise net cancellation
+- Dashboard + member filter + transaction history
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /members | Add a member |
-| GET | /members | List all members |
-| POST | /expenses | Add an expense |
-| GET | /expenses | List all expenses |
-| GET | /debts | Get pair-wise debts (?member=id to filter) |
-| GET | /transactions | Transaction history |
+- `POST /members`
+- `GET /members`
+- `DELETE /members/:id`
+- `POST /expenses`
+- `GET /expenses`
+- `GET /debts`
+- `GET /transactions`
+
+## Local Setup
+
+```bash
+npm install
+npm --prefix client install
+```
+
+## Local Run
+
+```bash
+# backend
+npm run server
+
+# frontend (new terminal)
+npm run client
+```
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:5001`
+
+## Split Deployment (Recommended)
+
+- Backend: Render
+- Frontend: Vercel
+
+### 1) Deploy Backend on Render
+
+1. Push repo to GitHub.
+2. In Render: `New` -> `Web Service` -> select this repo.
+3. Use:
+   - Build Command: `npm install`
+   - Start Command: `npm run server`
+4. Add optional env var for CORS:
+   - `CORS_ORIGIN=https://<your-frontend-domain>.vercel.app`
+5. Deploy.
+6. Verify backend:
+   - `https://<your-render-service>.onrender.com/` should return status JSON.
+   - `https://<your-render-service>.onrender.com/members` should return an array.
+
+### 2) Deploy Frontend on Vercel
+
+1. In Vercel: `Add New Project` -> import same GitHub repo.
+2. Set **Root Directory** to `client`.
+3. Add env var:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`
+4. Deploy.
+
+Frontend API client is already configured to use `VITE_API_BASE_URL`.
+
+## Push Code to GitHub
+
+Run from repo root:
+
+```bash
+git add .
+git commit -m "Configure split deployment: Render backend + Vercel frontend"
+git push origin main
+```
+
+If your branch is not `main`, push with:
+
+```bash
+git push -u origin <your-branch-name>
+```
+
+## Notes
+
+- Render free tier can sleep after inactivity; first request may be slow.
+- Current storage is file-based; Render/Vercel filesystems are not durable for production data.
+- For permanent data, migrate to a database (MongoDB/PostgreSQL/etc).

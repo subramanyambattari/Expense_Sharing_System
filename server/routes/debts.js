@@ -2,17 +2,12 @@ const express = require('express');
 const router = express.Router();
 const { readData } = require('../utils/storage');
 
-/**
- * Calculate pair-wise debts from expenses.
- * - Equal split: each member owes amount/n to the payer
- * - Cancel mutual debts: if A owes B and B owes A, show only net
- */
+
 function calculateDebts(members, expenses) {
   const n = members.length;
   const idToIndex = {};
   members.forEach((m, i) => (idToIndex[m.id] = i));
 
-  // debt[i][j] = amount member i owes member j
   const debt = Array(n)
     .fill(null)
     .map(() => Array(n).fill(0));
@@ -28,13 +23,13 @@ function calculateDebts(members, expenses) {
     }
   }
 
-  // Cancel mutual debts - pair-wise net
+
   const pairs = [];
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
       const net = debt[i][j] - debt[j][i];
       const amount = Math.abs(net);
-      if (amount < 0.001) continue; // ignore tiny rounding
+      if (amount < 0.001) continue;
       if (net > 0) {
         pairs.push({
           from: members[i],
@@ -54,8 +49,7 @@ function calculateDebts(members, expenses) {
   return pairs;
 }
 
-// GET /debts - Get all pair-wise debts (with optional member filter)
-// Query: ?member=memberId - filter to show debts involving this member
+
 router.get('/', (req, res) => {
   try {
     const data = readData();

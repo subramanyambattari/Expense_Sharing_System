@@ -5,3 +5,7 @@ dist
 *.log
 .env
 .env.local
+.env.*
+client/.env
+server/.env
+!.env.example

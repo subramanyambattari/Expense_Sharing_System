@@ -6,7 +6,7 @@ function generateId() {
   return Date.now().toString(36) + Math.random().toString(36).substr(2);
 }
 
-// GET /expenses - List all expenses (transaction history)
+
 router.get('/', (req, res) => {
   try {
     const data = readData();
@@ -20,7 +20,7 @@ router.get('/', (req, res) => {
   }
 });
 
-// POST /expenses - Add a new expense
+
 router.post('/', (req, res) => {
   try {
     const { paidBy, amount, description } = req.body;

@@ -8,10 +8,18 @@ const transactionsRouter = require('./routes/transactions');
 const app = express();
 const PORT = process.env.PORT || 5001;
 
-app.use(cors());
+const allowedOrigin = process.env.CORS_ORIGIN;
+app.use(
+  cors({
+    origin: allowedOrigin || true,
+  })
+);
 app.use(express.json());
 
-// Strip /api prefix for Vercel serverless
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'expense-sharing-api' });
+});
+
 app.use((req, res, next) => {
   if (req.url.startsWith('/api')) {
     req.url = req.url.replace(/^\/api/, '') || '/';

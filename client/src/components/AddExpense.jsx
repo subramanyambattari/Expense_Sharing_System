@@ -10,7 +10,8 @@ function AddExpense({ members, onExpenseAdded }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!paidBy || !amount) return;
+    if (!paidBy || !amount) 
+      return;
     setSubmitting(true);
     setMsg('');
     try {

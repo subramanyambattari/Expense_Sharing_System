@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { readData } = require('../utils/storage');
 
-// GET /transactions - Transaction history (all recorded expenses)
+
 router.get('/', (req, res) => {
   try {
     const data = readData();

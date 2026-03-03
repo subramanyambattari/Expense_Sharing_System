@@ -1,9 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DATA_PATH = process.env.VERCEL
-  ? path.join('/tmp', 'store.json')
-  : path.resolve(__dirname, '../data/store.json');
+const DATA_PATH = path.resolve(__dirname, '../data/store.json');
 
 function readData() {
   try {
