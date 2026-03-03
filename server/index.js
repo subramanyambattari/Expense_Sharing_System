@@ -8,10 +8,26 @@ const transactionsRouter = require('./routes/transactions');
 const app = express();
 const PORT = process.env.PORT || 5001;
 
-const allowedOrigin = process.env.CORS_ORIGIN;
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, '');
+  if (allowedOrigins.includes(normalized)) return true;
+  if (/^https:\/\/.*\.vercel\.app$/i.test(normalized)) return true;
+  if (normalized === 'http://localhost:3000') return true;
+  return false;
+}
+
 app.use(
   cors({
-    origin: allowedOrigin || true,
+    origin: (origin, cb) => {
+      if (isAllowedOrigin(origin)) return cb(null, true);
+      return cb(new Error('CORS not allowed for this origin'));
+    },
   })
 );
 app.use(express.json());
